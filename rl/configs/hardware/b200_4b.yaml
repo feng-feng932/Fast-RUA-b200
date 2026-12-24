@@ -1,0 +1,17 @@
+# One eight-GPU B200 node. Four TP2 rollout replicas and FSDP8/SP2 training.
+gpus_per_node: 8
+tensor_model_parallel_size: 2
+ulysses_sequence_parallel_size: 2
+fsdp_size: 8
+attn_implementation: flash_attention_4
+gradient_checkpointing_retain_attention: true
+ppo_max_token_len_per_gpu: auto
+use_trtllm_attention: false
+lmcache:
+  enable: false
+transfer_queue_node_resource: trainer
+param_offload: false
+optimizer_offload: true
+optimizer_offload_step: true
+use_liger: true
+standalone_gpu_memory_utilization: 0.45
